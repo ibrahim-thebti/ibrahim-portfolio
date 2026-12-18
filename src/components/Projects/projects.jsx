@@ -4,11 +4,21 @@ import project1 from "../../images/projects/project1.png";
 import project2 from "../../images/projects/project2.png";
 import project3 from "../../images/projects/project3.png";
 import project4 from "../../images/projects/project4.png";
+import project5 from "../../images/projects/project5.png";
 
 function Projects() {
   const projects = [
     {
       number: "01",
+      title: "Olive Connect",
+      image: project5,
+      description:
+        "OliveConnect is a web platform for an olive cooperative that lets members declare harvests, track collections and monitor orchard status on an interactive map.",
+      technologies: ["React", "Java", "XML / XSD", "BaseX"],
+      github: "https://github.com/ibrahim-thebti/oliveConnect",
+    },
+    {
+      number: "02",
       title: "BacTN Calculator",
       image: project1,
       description:
@@ -18,7 +28,7 @@ function Projects() {
       demo: "https://ibrahim-thebti.github.io/BacTN-Calculator/",
     },
     {
-      number: "02",
+      number: "03",
       title: "Emotion Classifier",
       image: project2,
       description:
@@ -28,7 +38,7 @@ function Projects() {
       demo: "https://emotion-detection-bt.vercel.app/",
     },
     {
-      number: "03",
+      number: "04",
       title: "Weather Forecasts",
       image: project3,
       description:
@@ -38,7 +48,7 @@ function Projects() {
       demo: "https://weatherapp.freedev.app/",
     },
     {
-      number: "04",
+      number: "05",
       title: "Calculator",
       image: project4,
       description:
