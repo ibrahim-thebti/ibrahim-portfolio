@@ -16,6 +16,7 @@ function Projects() {
         "OliveConnect is a web platform for an olive cooperative that lets members declare harvests, track collections and monitor orchard status on an interactive map.",
       technologies: ["React", "Java", "XML / XSD", "BaseX"],
       github: "https://github.com/ibrahim-thebti/oliveConnect",
+      demo: "https://oliveconnect.vercel.app/",
     },
     {
       number: "02",
