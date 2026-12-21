@@ -1,4 +1,5 @@
 import ibrahimThebti from "../../images/pfp.png";
+import cv from "../../documents/Ibrahim_Thebti_CV.pdf";
 import "./home.css";
 import { FaReact } from "react-icons/fa";
 import SectionReveal from "../animations/SectionReveal";
@@ -139,6 +140,10 @@ function Home() {
 
             <a href="#contact" className="secondary-btn">
               Let's connect
+            </a>
+
+            <a href={cv} className="secondary-btn" download="Ibrahim_Thebti_CV.pdf">
+              Download CV
             </a>
           </div>
 
