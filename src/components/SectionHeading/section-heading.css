@@ -1,0 +1,49 @@
+.section-heading {
+  margin: 0;
+  color: var(--color-white);
+  font-family: var(--font-display);
+  font-size: clamp(36px, 7vw, 72px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.section-heading__first,
+.section-heading__accent {
+  display: block;
+}
+
+.section-heading__accent {
+  color: var(--section-heading-accent);
+  font-family: var(--font-accent);
+  font-size: inherit;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.section-heading__suffix {
+  display: inline-block;
+  margin-left: 0.3em;
+  font-size: 0.55em;
+  letter-spacing: normal;
+  vertical-align: 0.12em;
+  white-space: nowrap;
+}
+
+.section-heading--pink {
+  --section-heading-accent: var(--color-pink);
+}
+
+.section-heading--gold {
+  --section-heading-accent: var(--color-gold);
+}
+
+.section-heading--center {
+  text-align: center;
+}
+
+.section-heading--left {
+  text-align: left;
+}

@@ -1,190 +1,368 @@
 .about {
-  background: #050505;
-  color: white;
-  padding: 110px 40px 130px;
+  padding: 96px 32px 76px;
+  background: var(--color-black);
+  color: var(--color-white);
 }
+
 .about-container {
-  width: 100%;
-  max-width: 1180px;
+  width: min(1120px, 100%);
   margin: 0 auto;
 }
-.about-label {
-  margin: 0 0 24px;
-  font-family: "Geist Mono", monospace;
-  font-size: 14px;
-  color: #777;
-}
-.pink {
-  color: #ff2d78;
-}
-.about-heading h2 {
-  margin: 0;
-  font-family: "Geist", sans-serif;
-  font-size: clamp(48px, 5vw, 68px);
-  line-height: 1.05;
-  letter-spacing: -3px;
-}
-.about-heading h2 span {
-  color: #ff2d78;
-}
-.about-reveal {
-  min-height: 140vh;
-  margin-top: 0;
-}
-.about-reveal-stage {
-  position: sticky;
-  top: 0;
+
+.about-feature {
   display: flex;
-  align-items: flex-start;
-  padding-top: 110px;
-}
-.reveal-layout {
-  display: flex;
-  justify-content: center;
+  flex-direction: column;
   align-items: center;
-  width: 100%;
-  margin: 0 auto;
-  padding: 20px 0;
-}
-.reveal-content {
-  width: min(920px, 100%);
+  gap: 18px;
   text-align: center;
 }
+
 .reveal-heading {
-  max-width: 920px;
-  margin: 0 auto;
-  color: #f5f5f5;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: clamp(36px, 4vw, 52px);
+  max-width: 900px;
+  margin: 0;
+  color: var(--color-white);
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5vw, 62px);
   font-weight: 700;
-  line-height: 1.3;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.055em;
+  line-height: 1.06;
+  text-align: center;
   text-wrap: balance;
 }
-.reveal-word {
-  display: inline;
-  color: #f5f5f5;
+
+.about-highlight {
+  font-family: var(--font-accent);
+  font-size: 1.08em;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
 }
-.about-support {
+
+.about-highlight--pink {
+  color: var(--color-pink);
+}
+
+.about-highlight--gold {
+  color: var(--color-gold);
+}
+
+.about-signature {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 1.8vw, 20px);
+  margin: 4px 0 0;
+  color: var(--color-white);
+  font-family: var(--font-accent);
+  font-size: clamp(38px, 5.75vw, 66px);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+}
+
+.about-signature::before,
+.about-signature::after {
+  height: 1px;
+  min-width: 8px;
+  flex: 1 1 auto;
+  content: "";
+  opacity: 0.72;
+}
+
+.about-signature::before {
+  background: linear-gradient(to right, transparent, var(--color-pink));
+}
+
+.about-signature::after {
+  background: linear-gradient(to left, transparent, var(--color-pink));
+}
+
+.about-signature > span:not(.about-portrait) {
+  white-space: nowrap;
+}
+
+.about-portrait {
+  display: block;
+  width: clamp(68px, 6.2vw, 78px);
+  flex: 0 0 auto;
+  aspect-ratio: 1;
+  overflow: hidden;
+  padding: 6px;
+  border: 3px solid var(--color-pink);
+  border-radius: 46% 54% 48% 52% / 52% 46% 54% 48%;
+  background: var(--color-gold);
+  box-shadow: 0 0 0 3px var(--color-black), 0 0 0 6px var(--color-gold);
+  transform: rotate(-5deg);
+}
+
+.about-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+.about-middle {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 80px;
-  max-width: 1100px;
-  margin: 0 auto;
-  padding-top: 45px;
+  width: min(100%, 1000px);
+  grid-template-columns: minmax(0, 1.4fr) minmax(220px, 0.6fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 76px);
+  margin: 52px auto 44px;
 }
+
 .about-text {
-  max-width: 750px;
-  color: #aaa;
-  font-family: "Geist Mono", monospace;
-  font-size: 14px;
-  line-height: 1.8;
+  color: var(--color-white);
+  font-family: var(--font-display);
+  font-size: 16px;
+  line-height: 1.7;
 }
 
 .about-text p {
-  margin: 0 0 25px;
+  margin: 0 0 18px;
 }
-.yellow {
-  color: #ffb800;
-}
-.blue {
-  color: #4f9cff;
-}
-.green {
-  color: #22c55e;
-}
-.white {
-  color: #e5e7eb;
-}
+
 .about-code {
-  margin-top: 35px;
-  padding: 22px 25px;
-  background: #090909;
-  border: 1px solid #242424;
-  border-radius: 10px;
-  color: #aaa;
-  font-family: "Geist Mono", monospace;
-  font-size: 14px;
-  line-height: 1.9;
+  justify-self: center;
+  width: min(100%, 260px);
+  padding: 13px 16px 16px;
+  border: 1px solid var(--color-gold);
+  border-radius: 12px;
+  background: #0b0b0b;
+  box-shadow: 6px 7px 0 var(--color-pink);
+  transform: rotate(-2deg);
 }
-.indent {
-  display: inline-block;
-  padding-left: 25px;
-}
-.about-cards {
+
+.about-code-bar {
   display: flex;
-  flex-direction: column;
-  gap: 15px;
+  gap: 5px;
+  margin-bottom: 9px;
 }
+
+.about-code-bar span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-pink);
+}
+
+.about-code-bar span:nth-child(2) {
+  background: var(--color-gold);
+}
+
+.about-code-bar span:nth-child(3) {
+  background: var(--color-white);
+}
+
+.about-code pre {
+  min-height: 96px;
+  margin: 0;
+  color: var(--color-white);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.about-code-caret {
+  display: inline-block;
+  width: 7px;
+  height: 1em;
+  margin-left: 2px;
+  background: var(--color-gold);
+  vertical-align: text-bottom;
+  animation: about-caret-blink 700ms steps(2, start) infinite;
+}
+
+@keyframes about-caret-blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+.about-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: clamp(14px, 2vw, 24px);
+}
+
 .about-card {
   position: relative;
-  padding: 25px 28px;
-  background: #0a0a0a;
-  border: 1px solid #242424;
-  border-radius: 12px;
-  transition: 0.2s ease;
+  display: flex;
+  min-height: 190px;
+  flex-direction: column;
+  justify-content: center;
+  padding: 24px;
+  border: 1px solid transparent;
+  border-radius: 18px;
+  animation: about-card-float 3.6s ease-in-out infinite;
 }
-.about-card:hover {
-  border-color: #ff2d78;
-  transform: translateX(5px);
+
+.about-card:nth-child(2) {
+  animation-delay: -1.2s;
 }
-.card-number {
-  margin-bottom: 12px;
-  color: #ff2d78;
-  font-family: "Geist Mono", monospace;
-  font-size: 12px;
+
+.about-card:nth-child(3) {
+  animation-delay: -2.4s;
 }
-.about-card h3 {
+
+.about-card.is-paused,
+.about-card:focus-visible {
+  animation-play-state: paused;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .about-card:hover {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes about-card-float {
+  0%,
+  100% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+
+  50% {
+    translate: 0 -8px;
+    rotate: 0.8deg;
+  }
+}
+
+.about-card--dark {
+  border-color: var(--color-pink);
+  background: #111111;
+  box-shadow: 7px 8px 0 var(--color-pink);
+  color: var(--color-white);
+}
+
+.about-card--pink {
+  background: var(--color-pink);
+  box-shadow: 7px 8px 0 var(--color-gold);
+  color: var(--color-black);
+}
+
+.about-card--gold {
+  background: var(--color-gold);
+  box-shadow: 7px 8px 0 var(--color-pink);
+  color: var(--color-black);
+}
+
+.about-card h4 {
   margin: 0 0 10px;
-  color: #f5f5f5;
-  font-family: "Geist", sans-serif;
-  font-size: 20px;
+  font-family: var(--font-display);
+  font-size: clamp(20px, 2vw, 25px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
 }
+
 .about-card p {
   margin: 0;
-  color: #777;
-  font-family: "Geist Mono", monospace;
-  font-size: 13px;
-  line-height: 1.6;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  line-height: 1.55;
 }
-@media (max-width: 850px) {
+
+@media (max-width: 800px) {
   .about {
-    padding: 90px 30px;
+    padding: 88px 26px 68px;
   }
-  .about-support {
+
+  .about-middle {
     grid-template-columns: 1fr;
-    gap: 50px;
+    gap: 22px;
+    margin: 38px auto 36px;
+  }
+
+  .about-code {
+    justify-self: start;
+  }
+
+  .about-cards {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 0 8px;
+  }
+
+  .about-card {
+    min-height: 154px;
+    padding: 22px;
+  }
+
+  .about-card + .about-card {
+    margin-top: -14px;
+  }
+
+  .about-card:nth-child(1) {
+    z-index: 3;
+  }
+
+  .about-card:nth-child(2) {
+    z-index: 2;
+  }
+
+  .about-card:nth-child(3) {
+    z-index: 1;
   }
 }
-@media (max-width: 600px) {
+
+@media (max-width: 560px) {
   .about {
-    padding: 80px 20px;
+    padding: 84px 20px 60px;
   }
-  .about-heading h2 {
-    font-size: 40px;
-    letter-spacing: -1px;
+
+  .about-feature {
+    gap: 16px;
   }
-  .about-reveal {
-    min-height: 130vh;
-  }
-  .reveal-layout {
-    padding: 15px 0;
-  }
+
   .reveal-heading {
-    max-width: 20ch;
-    font-size: clamp(28px, 8vw, 36px);
-    line-height: 1.25;
+    font-size: clamp(34px, 9.2vw, 44px);
+    line-height: 1.08;
   }
-  .about-support {
-    padding-top: 10px;
+
+  .about-signature {
+    gap: 6px;
+    font-size: clamp(24px, 6.6vw, 32px);
   }
+
+  .about-portrait {
+    width: clamp(32px, 8.5vw, 38px);
+    padding: 2px;
+    border-width: 2px;
+    box-shadow: 0 0 0 2px var(--color-black), 0 0 0 4px var(--color-gold);
+  }
+
+  .about-middle {
+    margin: 34px auto 32px;
+  }
+
   .about-text {
-    font-size: 13px;
+    font-size: 16px;
+    line-height: 1.65;
   }
+
   .about-code {
-    font-size: 12px;
+    width: min(280px, calc(100% - 8px));
   }
+
   .about-card {
-    padding: 22px;
+    min-height: 150px;
+    padding: 20px 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-code-caret {
+    animation: none;
+  }
+
+  .about-card {
+    animation: none;
   }
 }

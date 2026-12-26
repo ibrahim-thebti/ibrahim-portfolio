@@ -1,83 +1,58 @@
+import SectionHeading from "../SectionHeading/SectionHeading";
 import "./contact.css";
 
 function Contact() {
   return (
     <section id="contact" className="contact">
       <div className="contact-container">
-
-        <p className="contact-label">
-          <span>//</span> get-in-touch
-        </p>
-
-        <h2>
-          Let's build
-          <br />
-          <span>something together.</span>
-        </h2>
-
+        <SectionHeading
+          first="Let's build"
+          accent="something together."
+          accentColor="gold"
+          align="center"
+        />
         <p className="contact-description">
-          Have an idea, an opportunity, or just want to talk
-          about software and technology? Feel free to reach out.
+          Have an idea, an opportunity, or just want to talk about software and
+          technology? Feel free to reach out.
         </p>
 
-        <div className="contact-options">
+        <a className="contact-email" href="mailto:ibrahimthebty@gmail.com">
+          ibrahimthebty@gmail.com
+        </a>
 
+        <div className="contact-links">
           <a
             href="https://www.linkedin.com/in/ibrahim-thebti"
             target="_blank"
             rel="noreferrer"
-            className="contact-card linkedin"
+            className="contact-social-link"
           >
-            <div className="contact-icon">
-              in
-            </div>
-
-            <div className="contact-info">
-              <span className="contact-type">
-                LinkedIn
-              </span>
-
-              <span className="contact-value">
-                Let's connect professionally
-              </span>
-            </div>
-
-            <span className="contact-arrow">
-              ↗
-            </span>
+            LinkedIn <span aria-hidden="true">↗</span>
           </a>
-
           <a
-            href="mailto:ibrahimthebty@gmail.com"
-            className="contact-card email"
+            href="https://github.com/ibrahim-thebti"
+            target="_blank"
+            rel="noreferrer"
+            className="contact-social-link"
           >
-            <div className="contact-icon">
-              @
-            </div>
-
-            <div className="contact-info">
-              <span className="contact-type">
-                Email
-              </span>
-
-              <span className="contact-value">
-                Send me a message
-              </span>
-            </div>
-
-            <span className="contact-arrow">
-              ↗
-            </span>
+            GitHub <span aria-hidden="true">↗</span>
           </a>
-
         </div>
+      </div>
 
-        <div className="contact-footer">
-          <span>console.log(</span>
-          <strong>"Thanks for visiting!"</strong>
-          <span>);</span>
+      <div
+        className="thank-you-band"
+        role="img"
+        aria-label="Thank you for visiting"
+      >
+        <div className="thank-you-track" aria-hidden="true">
+          {[0, 1].map((repeat) => (
+            <div className="thank-you-group" key={repeat}>
+              <span>THANK YOU FOR VISITING!</span>
+              <span className="thank-you-star">★</span>
+            </div>
+          ))}
         </div>
-
       </div>
     </section>
   );
