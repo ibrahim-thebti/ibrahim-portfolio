@@ -2,7 +2,7 @@
 
 My personal portfolio as a Software Engineering student and web developer, interested in problem solving and AI.
 
-**Live site:** https://ibrahim-devx.vercel.app
+**Live site:** https://ibrahim-thebti.vercel.app
 
 ## Preview
 
