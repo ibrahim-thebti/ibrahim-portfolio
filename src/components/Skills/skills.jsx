@@ -141,21 +141,53 @@ function TechnicalSkillList({ items }) {
   );
 }
 
-function FolderContents({ folder }) {
+function FolderContents({ folder, openSoftSkill, onToggleSoftSkill }) {
   if (folder.kind === "technical") {
     return <TechnicalSkillList items={folder.items} />;
   }
 
   if (folder.kind === "soft") {
     return (
-      <div className="skills-soft-list">
-        {softSkills.map((skill) => (
-          <article className="skills-soft-item" key={skill.title}>
-            <h4>{skill.title}</h4>
-            <p>{skill.description}</p>
-          </article>
-        ))}
-      </div>
+      <>
+        <div className="skills-soft-list">
+          {softSkills.map((skill) => (
+            <article className="skills-soft-item" key={skill.title}>
+              <h4>{skill.title}</h4>
+              <p>{skill.description}</p>
+            </article>
+          ))}
+        </div>
+        <div className="skills-soft-accordion">
+          {softSkills.map((skill) => {
+            const isOpen = openSoftSkill === skill.title;
+            const descriptionId = `soft-skill-${skill.title
+              .toLowerCase()
+              .replaceAll(" ", "-")}`;
+
+            return (
+              <article
+                className="skills-soft-accordion-item"
+                key={skill.title}
+              >
+                <h4>
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={descriptionId}
+                    onClick={() => onToggleSoftSkill(skill.title)}
+                  >
+                    <span>{skill.title}</span>
+                    <span aria-hidden="true">{isOpen ? "−" : "+"}</span>
+                  </button>
+                </h4>
+                <p id={descriptionId} hidden={!isOpen}>
+                  {skill.description}
+                </p>
+              </article>
+            );
+          })}
+        </div>
+      </>
     );
   }
 
@@ -175,22 +207,29 @@ function Skills() {
   const prefersReducedMotion = useReducedMotion();
   const reduceMotion = prefersReducedMotion ?? false;
   const folderRefs = useRef([]);
+  const navTabRefs = useRef({});
+  const previousActiveFolderId = useRef(folders[0].id);
   const [tallFolders, setTallFolders] = useState(() => new Set());
+  const [activeFolderId, setActiveFolderId] = useState(folders[0].id);
+  const [openSoftSkill, setOpenSoftSkill] = useState(null);
 
   useEffect(() => {
     let frameId;
     const updateTallFolders = () => {
       window.cancelAnimationFrame(frameId);
       frameId = window.requestAnimationFrame(() => {
-        const isMobile = window.matchMedia("(max-width: 750px)").matches;
+        const isTablet = window.matchMedia(
+          "(min-width: 481px) and (max-width: 750px)",
+        ).matches;
         const nextTallFolders = new Set();
 
-        if (isMobile) {
+        if (isTablet) {
           folderRefs.current.forEach((folder, index) => {
             const stickyTop = 122 + index * 10;
             if (
               folder &&
-              folder.getBoundingClientRect().height > window.innerHeight - stickyTop
+              folder.getBoundingClientRect().height >
+                window.innerHeight - stickyTop
             ) {
               nextTallFolders.add(folders[index].id);
             }
@@ -222,6 +261,71 @@ function Skills() {
     };
   }, []);
 
+  useEffect(() => {
+    let frameId;
+    const updateActiveFolder = () => {
+      window.cancelAnimationFrame(frameId);
+      frameId = window.requestAnimationFrame(() => {
+        let activeFolder = folders[0];
+
+        folderRefs.current.forEach((folder, index) => {
+          if (!folder) {
+            return;
+          }
+
+          const stickyTop = Number.parseFloat(getComputedStyle(folder).top);
+          if (folder.getBoundingClientRect().top <= stickyTop + 1) {
+            activeFolder = folders[index];
+          }
+        });
+
+        setActiveFolderId((current) =>
+          current === activeFolder.id ? current : activeFolder.id,
+        );
+      });
+    };
+
+    window.addEventListener("scroll", updateActiveFolder, { passive: true });
+    window.addEventListener("resize", updateActiveFolder);
+    updateActiveFolder();
+
+    return () => {
+      window.cancelAnimationFrame(frameId);
+      window.removeEventListener("scroll", updateActiveFolder);
+      window.removeEventListener("resize", updateActiveFolder);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (previousActiveFolderId.current === activeFolderId) {
+      return;
+    }
+
+    previousActiveFolderId.current = activeFolderId;
+    if (window.matchMedia("(max-width: 480px)").matches) {
+      const activeTab = navTabRefs.current[activeFolderId];
+      const tabNav = activeTab?.parentElement;
+      if (activeTab && tabNav) {
+        const navBounds = tabNav.getBoundingClientRect();
+        const tabBounds = activeTab.getBoundingClientRect();
+        let left = tabNav.scrollLeft;
+
+        if (tabBounds.left < navBounds.left) {
+          left += tabBounds.left - navBounds.left;
+        } else if (tabBounds.right > navBounds.right) {
+          left += tabBounds.right - navBounds.right;
+        }
+
+        if (left !== tabNav.scrollLeft) {
+          tabNav.scrollTo({
+            left,
+            behavior: reduceMotion ? "auto" : "smooth",
+          });
+        }
+      }
+    }
+  }, [activeFolderId, reduceMotion]);
+
   return (
     <section id="skills" className="skills-section">
       <div className="skills-container">
@@ -242,8 +346,17 @@ function Skills() {
         <nav className="skills-folder-nav" aria-label="Skill categories">
           {folders.map((folder) => (
             <a
-              className={`skills-nav-tab skills-nav-tab--${folder.tone}`}
+              className={`skills-nav-tab skills-nav-tab--${folder.tone}${
+                activeFolderId === folder.id ? " skills-nav-tab--active" : ""
+              }`}
               href={`#${folder.id}`}
+              aria-current={
+                activeFolderId === folder.id ? "location" : undefined
+              }
+              onClick={() => setActiveFolderId(folder.id)}
+              ref={(element) => {
+                navTabRefs.current[folder.id] = element;
+              }}
               key={folder.id}
             >
               {folder.title}
@@ -276,7 +389,15 @@ function Skills() {
                 <div className="skills-folder-heading">
                   <h3 id={`${folder.id}-heading`}>{folder.title}</h3>
                 </div>
-                <FolderContents folder={folder} />
+                <FolderContents
+                  folder={folder}
+                  openSoftSkill={openSoftSkill}
+                  onToggleSoftSkill={(title) =>
+                    setOpenSoftSkill((current) =>
+                      current === title ? null : title,
+                    )
+                  }
+                />
               </div>
             </motion.article>
           ))}

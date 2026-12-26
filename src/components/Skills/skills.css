@@ -224,6 +224,10 @@
   gap: 20px 24px;
 }
 
+.skills-soft-accordion {
+  display: none;
+}
+
 .skills-soft-item {
   padding-top: 14px;
   border-top: 1px solid var(--folder-divider);
@@ -401,7 +405,129 @@
   }
 }
 
-@media (max-width: 750px) {
+@media (max-width: 480px) {
+  .skills-folder-nav {
+    flex-wrap: nowrap;
+    overscroll-behavior-x: contain;
+  }
+
+  .skills-folder-stack::after {
+    display: block;
+    height: calc(100svh - 156px);
+    content: "";
+  }
+
+  .skills-nav-tab--active {
+    outline: 2px solid var(--color-white);
+    outline-offset: -3px;
+  }
+
+  .skills-folder {
+    --folder-sticky-top: calc(124px + (var(--folder-index) * 8px));
+    top: var(--folder-sticky-top);
+    height: calc(100svh - var(--folder-sticky-top) - 18px);
+    min-height: 0;
+    max-height: calc(100svh - var(--folder-sticky-top) - 18px);
+    padding: 48px 16px 18px;
+    scroll-margin-top: calc(124px + (var(--folder-index) * 8px));
+  }
+
+  .skills-folder-tab {
+    left: 16px;
+  }
+
+  .skills-folder-content {
+    display: grid;
+    height: 100%;
+    max-height: 100%;
+    min-height: 0;
+    align-content: start;
+    align-items: start;
+    gap: 12px;
+    overflow-y: auto;
+    overscroll-behavior-y: auto;
+    scrollbar-width: thin;
+  }
+
+  .skills-folder-heading h3 {
+    font-size: clamp(30px, 8.3vw, 38px);
+  }
+
+  .skills-item-grid {
+    gap: 6px 8px;
+  }
+
+  .skills-item {
+    gap: 7px;
+    font-size: 13px;
+  }
+
+  .skills-item-mark {
+    width: 24px;
+    height: 24px;
+    flex-basis: 24px;
+  }
+
+  .skills-item-icon {
+    width: 21px;
+    height: 21px;
+  }
+
+  .skills-soft-list {
+    display: none;
+  }
+
+  .skills-soft-accordion {
+    display: grid;
+    gap: 0;
+  }
+
+  .skills-soft-accordion-item {
+    padding: 0;
+    border-top: 1px solid var(--folder-divider);
+  }
+
+  .skills-soft-accordion-item h4 {
+    margin: 0;
+  }
+
+  .skills-soft-accordion-item button {
+    display: flex;
+    width: 100%;
+    min-height: 37px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 5px 0;
+    border: 0;
+    background: transparent;
+    color: var(--folder-ink);
+    cursor: pointer;
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 700;
+    text-align: left;
+  }
+
+  .skills-soft-accordion-item p {
+    margin: 0 0 10px;
+    color: var(--folder-ink);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .skills-spoken-list {
+    gap: 10px;
+  }
+
+  .skills-spoken-list li {
+    padding-bottom: 9px;
+    font-size: 22px;
+  }
+}
+
+@media (min-width: 481px) and (max-width: 750px) {
   .skills-folder--tall {
     position: relative;
     top: auto;
