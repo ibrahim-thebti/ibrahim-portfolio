@@ -1,56 +1,43 @@
-# Ibrahim Thebti - Personal Portfolio
+# Ibrahim Thebti - Portfolio
 
-A personal portfolio website built to showcase my journey as a Software Engineering student, Web Developer, Problem Solver, and AI enthusiast.
+My personal portfolio as a Software Engineering student and web developer, interested in problem solving and AI.
 
-## 🚀 About
+**Live site:** https://ibrahim-devx.vercel.app
 
-I'm Ibrahim Thebti, a Software Engineering student interested in building useful and creative software.
+## Preview
 
-This portfolio presents:
+![Home page](src/images/screenshots/Home.png)
 
-- 👨‍💻 About me
-- 🛠️ Technical skills
-- 🤝 Soft skills
-- 📁 Projects
-- 🏆 Certifications
-- 📬 Contact information
+## Sections
 
-## 🛠️ Built With
+Home, About, Skills, Projects, Education, Certifications and Contact.
 
-- React
-- JavaScript
-- HTML
-- CSS
-- Vite
+## Features
 
-## ✨ Features
+- Swinging ID card that can be dragged and flipped
+- Animated canvas background
+- Stacked skill folders and project showcase
+- Animated education timeline
+- Swipeable certificate cards
+- Responsive design with reduced-motion support
 
-- Responsive design
-- Mobile hamburger menu
-- Smooth navigation between sections
-- Interactive project cards
-- Skills showcase
-- Certification gallery
-- Social media links
-- Responsive layout for desktop and mobile
+## Built With
 
-## 📂 Project Structure
+- React and Vite
+- JavaScript and CSS
+- Motion for animations
+- React Icons
+- Vercel and Vercel Analytics
+
+## Project Structure
 
 ```text
 src/
-├── components/
-│   ├── About/
-│   ├── Certifications/
-│   ├── Contact/
-│   ├── Footer/
-│   ├── Home/
-│   ├── NavBar/
-│   ├── Projects/
-│   └── Skills/
-│
-├── images/
-│   ├── certifications/
-│   └── ...
-│
+├── components/    # React components and animations
+├── documents/     # CV
+├── images/        # Photos, projects, certificates and screenshots
 ├── App.jsx
-└── App.css
+├── App.css
+├── index.jsx
+└── index.css
+```

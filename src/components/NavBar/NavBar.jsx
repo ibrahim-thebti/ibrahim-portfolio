@@ -46,11 +46,10 @@ function NavBar() {
             {label}
           </a>
         ))}
-      </div>
-
-      <a href="#contact" className="nav-cta" onClick={closeMenu}>
+         <a href="#contact" className="nav-cta" onClick={closeMenu}>
         Let&apos;s talk <span aria-hidden="true">↗</span>
       </a>
+      </div>
     </nav>
   );
 }
