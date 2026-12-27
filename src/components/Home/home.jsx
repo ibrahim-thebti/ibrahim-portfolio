@@ -11,7 +11,7 @@ function Home() {
   const hasDraggedCard = useRef(false);
   const prefersReducedMotion = useReducedMotion();
   const reduceMotion = prefersReducedMotion ?? false;
-  const isMobile = window.matchMedia("(max-width: 760px)").matches;
+  const isMobile = window.matchMedia("(max-width: 750px)").matches;
   const cardDragConstraints = isMobile
     ? { top: -10, bottom: 10, left: -8, right: 8 }
     : { top: -20, bottom: 20, left: -24, right: 24 };

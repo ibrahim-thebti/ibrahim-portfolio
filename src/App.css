@@ -3,5 +3,5 @@ html {
 }
 
 body {
-  background-color: #050505;
+  background-color: var(--color-page-background);
 }

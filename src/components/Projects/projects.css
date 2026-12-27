@@ -26,9 +26,9 @@
   height: 1px;
   background: linear-gradient(
     90deg,
-    rgb(255 45 120 / 70%),
-    rgb(255 184 0 / 42%),
-    rgb(245 245 245 / 14%)
+    rgb(var(--color-pink-rgb) / 70%),
+    rgb(var(--color-gold-rgb) / 42%),
+    rgb(var(--color-white-rgb) / 14%)
   );
 }
 
@@ -94,7 +94,7 @@
   overflow: hidden;
   padding: 8px;
   border-radius: 18px;
-  background: var(--color-white);
+  background: var(--color-surface);
   box-shadow: 0 18px 48px rgb(0 0 0 / 22%);
 }
 
@@ -139,7 +139,7 @@
 
 .project-tech span {
   padding: 6px 10px;
-  border: 1px solid rgb(245 245 245 / 24%);
+  border: 1px solid var(--color-subtle-border);
   border-radius: 999px;
   color: var(--color-white);
   font-family: var(--font-mono);
@@ -160,7 +160,7 @@
   align-items: center;
   gap: 8px;
   padding: 8px 14px;
-  border: 1px solid rgb(245 245 245 / 36%);
+  border: 1px solid var(--color-subtle-border-strong);
   border-radius: 999px;
   color: var(--color-white);
   font-family: var(--font-mono);
@@ -298,4 +298,14 @@
   .project-card:hover .project-sticker {
     animation: none;
   }
+}
+
+:root[data-theme="light"] .project-sticker {
+  background: var(--color-surface);
+}
+
+:root[data-theme="light"] .project-links a:hover {
+  border-color: var(--color-black);
+  background: var(--color-black);
+  color: var(--color-surface);
 }

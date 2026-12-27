@@ -77,7 +77,6 @@ function Projects() {
             id="projects-title"
             first="Things I've"
             accent="built."
-            suffix={`(${String(projects.length).padStart(2, "0")})`}
             accentColor="pink"
             align="left"
           />

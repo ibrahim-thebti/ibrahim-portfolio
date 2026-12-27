@@ -5,6 +5,49 @@
   --color-gold: #ffb800;
   --color-white: #f5f5f5;
   --color-muted: #929292;
+  --color-page-background: #050505;
+  --color-region-background: #0a0a0a;
+  --color-navbar-background: #101010;
+  --color-dropdown-background: #050505;
+  --color-card-background: #050505;
+  --color-code-background: #0b0b0b;
+  --color-about-dark-card: #111111;
+  --color-surface: #f5f5f5;
+  --color-body-copy: rgba(247, 242, 232, 0.86);
+  --color-hero-border: rgba(247, 242, 232, 0.35);
+  --color-hero-border-strong: rgba(247, 242, 232, 0.42);
+  --color-card-inner-border: rgba(245, 245, 245, 0.72);
+  --color-card-muted: #4d4d4d;
+  --color-card-divider: rgba(0, 0, 0, 0.35);
+  --color-subtle-border: rgba(245, 245, 245, 0.24);
+  --color-subtle-border-strong: rgba(245, 245, 245, 0.36);
+  --color-muted-strong: #a0a0a0;
+  --color-rule: #292929;
+  --color-social-border: #343434;
+  --color-copyright: #777777;
+  --color-certificate-divider: rgb(245 242 234 / 35%);
+  --color-pink-rgb: 255 45 120;
+  --color-gold-rgb: 255 184 0;
+  --color-white-rgb: 245 245 245;
+  --color-brand-edge: var(--color-surface);
+  --color-brand-badge: var(--color-navy);
+  --color-brand-monogram: var(--color-pink);
+  --color-brand-star: var(--color-gold);
+  --id-card-face: var(--color-surface);
+  --id-card-back: var(--color-lime);
+  --id-card-ink: var(--color-navy);
+  --id-card-border: var(--color-surface);
+  --id-card-muted: var(--color-card-muted);
+  --canvas-grid-color: var(--color-pink);
+  --canvas-grid-opacity: 0.055;
+  --canvas-grid-fade-opacity: 0;
+  --canvas-glow-primary: var(--color-pink);
+  --canvas-glow-primary-opacity: 0.16;
+  --canvas-glow-secondary: var(--color-gold);
+  --canvas-glow-secondary-opacity: 0.13;
+  --canvas-glow-composite: screen;
+  --canvas-edge-color: #000000;
+  --canvas-edge-opacity: 0;
   --color-electric: var(--color-black);
   --color-navy: var(--color-black);
   --color-lime: var(--color-pink);
@@ -13,6 +56,65 @@
   --font-display: "Bricolage Grotesque", sans-serif;
   --font-accent: "Instrument Serif", Georgia, serif;
   --font-mono: "DM Mono", monospace;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-black: #0a0a0a;
+  --color-pink: #0a0a0a;
+  --color-gold: #0a0a0a;
+  --color-white: #0a0a0a;
+  --color-muted: rgba(10, 10, 10, 0.68);
+  --color-page-background: #f5f0e6;
+  --color-region-background: transparent;
+  --color-navbar-background: #ebe4d6;
+  --color-dropdown-background: #ebe4d6;
+  --color-card-background: #ebe4d6;
+  --color-code-background: #ebe4d6;
+  --color-about-dark-card: #ebe4d6;
+  --color-surface: #ebe4d6;
+  --color-body-copy: rgba(10, 10, 10, 0.86);
+  --color-hero-border: rgba(10, 10, 10, 0.35);
+  --color-hero-border-strong: rgba(10, 10, 10, 0.42);
+  --color-card-inner-border: rgba(10, 10, 10, 0.28);
+  --color-card-muted: #0a0a0a;
+  --color-card-divider: rgba(10, 10, 10, 0.35);
+  --color-subtle-border: rgba(10, 10, 10, 0.24);
+  --color-subtle-border-strong: rgba(10, 10, 10, 0.36);
+  --color-muted-strong: rgba(10, 10, 10, 0.68);
+  --color-rule: rgba(10, 10, 10, 0.2);
+  --color-social-border: rgba(10, 10, 10, 0.35);
+  --color-copyright: rgba(10, 10, 10, 0.68);
+  --color-certificate-divider: rgba(10, 10, 10, 0.35);
+  --color-pink-rgb: 10 10 10;
+  --color-gold-rgb: 10 10 10;
+  --color-white-rgb: 10 10 10;
+  --color-brand-edge: #0a0a0a;
+  --color-brand-badge: #0a0a0a;
+  --color-brand-monogram: #ebe4d6;
+  --color-brand-star: #ebe4d6;
+  --id-card-face: #faf7f0;
+  --id-card-back: #faf7f0;
+  --id-card-ink: #0a0a0a;
+  --id-card-border: #0a0a0a;
+  --id-card-muted: #0a0a0a;
+  --canvas-grid-color: #0a0a0a;
+  --canvas-grid-opacity: 0.07;
+  --canvas-grid-fade-opacity: 0;
+  --canvas-glow-primary: #0a0a0a;
+  --canvas-glow-primary-opacity: 0;
+  --canvas-glow-secondary: #0a0a0a;
+  --canvas-glow-secondary-opacity: 0;
+  --canvas-glow-composite: source-over;
+  --canvas-edge-color: #51432f;
+  --canvas-edge-opacity: 0.07;
+  --canvas-particle-color: #0a0a0a;
+  --color-page-background: #fbf7ee;
+  --color-electric: #0a0a0a;
+  --color-navy: #0a0a0a;
+  --color-lime: #0a0a0a;
+  --color-orange: #0a0a0a;
+  --color-off-white: #0a0a0a;
 }
 
 * {
@@ -28,8 +130,18 @@
   background-color: transparent;
 }
 
+:root[data-theme="light"] body {
+  background-image: linear-gradient(180deg, #fbf7ee 0%, #ede3d0 100%);
+}
+
+:root[data-theme="light"] #root > section {
+  background: transparent;
+}
+
 body {
   margin: 0;
+  background: var(--color-page-background);
+  color: var(--color-white);
   font-family: var(--font-display);
 }
 
@@ -44,8 +156,36 @@ a:focus-visible {
   outline-offset: 4px;
 }
 
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: theme-circle-reveal 500ms ease-out both;
+}
+
+@keyframes theme-circle-reveal {
+  from {
+    clip-path: circle(
+      0 at var(--theme-transition-x, 50%) var(--theme-transition-y, 50%)
+    );
+  }
+
+  to {
+    clip-path: circle(
+      200vmax at var(--theme-transition-x, 50%) var(--theme-transition-y, 50%)
+    );
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  ::view-transition-new(root) {
+    animation: none;
   }
 }

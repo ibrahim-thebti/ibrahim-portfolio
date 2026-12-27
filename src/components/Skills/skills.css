@@ -91,7 +91,7 @@
 
 .skills-folder {
   --folder-ink: var(--color-white);
-  --folder-divider: rgba(245, 245, 245, 0.24);
+  --folder-divider: var(--color-subtle-border);
   --folder-accent: var(--color-pink);
   position: sticky;
   top: calc(144px + (var(--folder-index) * 12px));
@@ -542,4 +542,30 @@
   .skills-nav-tab:hover {
     transform: none;
   }
+}
+
+:root[data-theme="light"] .skills-folder {
+  --folder-ink: var(--color-black);
+  --folder-divider: var(--color-subtle-border);
+  --folder-accent: var(--color-black);
+  border-color: var(--color-black);
+  background: var(--color-card-background);
+  color: var(--color-black);
+}
+
+:root[data-theme="light"] .skills-folder-tab {
+  background: var(--color-black);
+  color: var(--color-surface);
+}
+
+:root[data-theme="light"] .skills-nav-tab {
+  border: 1px solid var(--color-black);
+  background: var(--color-surface);
+  color: var(--color-black);
+}
+
+:root[data-theme="light"] .skills-nav-tab--active {
+  outline-color: var(--color-black);
+  background: var(--color-black);
+  color: var(--color-surface);
 }

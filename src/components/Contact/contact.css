@@ -6,7 +6,7 @@ body {
 .contact {
   overflow-x: clip;
   padding: clamp(88px, 11vw, 144px) 32px 0;
-  background: #0a0a0a;
+  background: var(--color-region-background);
   color: var(--color-white);
 }
 
@@ -157,4 +157,13 @@ body {
   .contact-social-link {
     transition: none;
   }
+}
+
+:root[data-theme="light"] .thank-you-band {
+  background: var(--color-surface);
+}
+
+:root[data-theme="light"] .contact-social-link:hover {
+  background: var(--color-black);
+  color: var(--color-surface);
 }
