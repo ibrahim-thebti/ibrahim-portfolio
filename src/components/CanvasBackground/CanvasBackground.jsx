@@ -2,7 +2,11 @@ import { useEffect, useRef } from "react";
 import "./canvasBackground.css";
 
 function toRgba(color, alpha) {
-  const values = color.match(/[a-f\d]{2}/gi)?.map((value) =>
+  const hex = color.replace(
+    /^#([a-f\d])([a-f\d])([a-f\d])$/i,
+    "#$1$1$2$2$3$3",
+  );
+  const values = hex.match(/[a-f\d]{2}/gi)?.map((value) =>
     Number.parseInt(value, 16),
   );
 
