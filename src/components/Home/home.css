@@ -814,3 +814,43 @@
     display: none;
   }
 }
+
+.hero-lanyard {
+  align-self: start;
+  width: 130%;
+  height: max(640px, 100svh);
+  margin: -112px 0 -64px -15%;
+}
+
+.hero-lanyard-layer {
+  position: absolute;
+  z-index: 10;
+  inset: 0;
+  pointer-events: none;
+  top:  -152px;
+}
+
+.lanyard-grab,
+.lanyard-grab * {
+  cursor: grab !important;
+}
+
+.lanyard-grabbing,
+.lanyard-grabbing * {
+  cursor: grabbing !important;
+}
+
+@media (max-width: 750px) {
+  .hero-lanyard {
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
+    height: 640px;      
+    margin: -108px 0 0;
+  }
+
+  .hero-lanyard-layer {
+    bottom: auto;
+    height: 860px;     
+  }
+}
