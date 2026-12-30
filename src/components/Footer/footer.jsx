@@ -26,7 +26,7 @@ function Footer() {
             <FaGithub />
           </a>
           <a
-            href="https://instagram.com/ibrhmthebty"
+            href="https://instagram.com/ibrahimthebty"
             target="_blank"
             rel="noreferrer"
             aria-label="Instagram"
