@@ -1,5 +1,7 @@
 <!doctype html>
 <html lang="en">
+  <script>document.documentElement.classList.add("js");</script>
+  <style>.js #seo-fallback { display: none; }</style>
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -28,8 +30,7 @@
   </head>
   <body>
     <div id="root">
-      <!-- Readable without JavaScript. React replaces it on load. -->
-      <main style="max-width:680px;margin:0 auto;padding:96px 24px;color:#f5f5f5;font-family:sans-serif;line-height:1.6">
+      <main id="seo-fallback" style="max-width:680px;margin:0 auto;padding:96px 24px;color:#f5f5f5;font-family:sans-serif;line-height:1.6">
         <h1>Ibrahim Thebti, Software Engineering Student &amp; Web Developer</h1>
         <p>I enjoy turning ideas into real things through code. I'm passionate about web development, problem solving, and exploring the world of AI.</p>
         <h2>About me</h2>
