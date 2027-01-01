@@ -29,7 +29,7 @@
         --page-pink: #ff2d78;
         --page-gold: #ffb800;
         --page-panel: #0b0b0b;
-        --page-grid: rgba(255, 45, 120, 0.055);
+        --page-grid: rgb(255 45 120 / 0.14);
         --page-glow-pink: rgba(255, 45, 120, 0.16);
         --page-glow-gold: rgba(255, 184, 0, 0.12);
         --font-display: "Bricolage Grotesque", sans-serif;
@@ -42,10 +42,10 @@
         --page-background: #fff8f4;
         --page-foreground: #0a0a0a;
         --page-muted: rgba(10, 10, 10, 0.7);
-        --page-panel: #fff5e3;
-        --page-grid: rgba(10, 10, 10, 0.055);
-        --page-glow-pink: rgba(255, 45, 120, 0.1);
-        --page-glow-gold: rgba(255, 184, 0, 0.12);
+        --page-gold: #8a6100;
+        --page-panel: #fff0f4;
+        --page-glow-pink: rgba(255, 45, 120, 0.035);
+        --page-glow-gold: rgba(255, 184, 0, 0.028);
       }
 
       *,
@@ -74,6 +74,11 @@
         font-family: var(--font-display);
       }
 
+      :root[data-theme="light"] body {
+        background:
+          linear-gradient(140deg, #fff4f6 0%, #fff8eb 52%, #f7eddc 100%);
+      }
+
       body::before,
       body::after {
         position: fixed;
@@ -94,8 +99,9 @@
           linear-gradient(to right, var(--page-grid) 1px, transparent 1px),
           linear-gradient(to bottom, var(--page-grid) 1px, transparent 1px);
         background-position: center center;
-        background-size: 44px 44px;
-        mask-image: radial-gradient(ellipse at center, #000 10%, transparent 78%);
+        background-size: 50px 50px;
+        mask-image: none;
+        -webkit-mask-image: none;
       }
 
       main {
@@ -136,7 +142,7 @@
         margin: 0;
         font-size: clamp(58px, 8.2vw, 104px);
         font-weight: 700;
-        letter-spacing: -0.075em;
+        letter-spacing: -0.02em;
         line-height: 0.88;
       }
 
@@ -148,7 +154,7 @@
         font-size: 0.94em;
         font-style: italic;
         font-weight: 400;
-        letter-spacing: -0.035em;
+        letter-spacing: -0.02em;
         line-height: 0.95;
       }
 
@@ -191,6 +197,17 @@
       .home-link span {
         font-size: 16px;
         line-height: 1;
+      }
+
+      :root[data-theme="light"] .home-link,
+      :root[data-theme="light"] .home-link:visited,
+      :root[data-theme="light"] .home-link:hover,
+      :root[data-theme="light"] .home-link:focus,
+      :root[data-theme="light"] .home-link:focus-visible,
+      :root[data-theme="light"] .home-link:active {
+        border-color: #0a0a0a;
+        background: #0a0a0a;
+        color: #fbf7ee;
       }
 
       .code-window {
@@ -244,7 +261,7 @@
         color: var(--page-pink);
         font-size: clamp(100px, 15vw, 168px);
         font-weight: 800;
-        letter-spacing: -0.1em;
+        letter-spacing: -0.02em;
         line-height: 0.94;
       }
 
@@ -267,9 +284,6 @@
       }
 
       .requested-path {
-        display: block;
-        max-width: 100%;
-        margin-top: 5px;
         color: var(--page-gold);
         overflow-wrap: anywhere;
       }
