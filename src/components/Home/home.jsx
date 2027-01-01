@@ -1,17 +1,27 @@
-import { lazy, Suspense, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { motion, useAnimate, useReducedMotion } from "motion/react";
 import { FaReact } from "react-icons/fa";
 import ibrahimThebti from "../../images/pfp.png";
+import lanyardFront from "../../images/lanyard/front.png";
+import lanyardBack from "../../images/lanyard/back.png";
+import strapDark from "../../images/lanyard/strap-dark.png";
+import strapLight from "../../images/lanyard/strap-light.png";
 import cv from "../../documents/Ibrahim_Thebti_CV.pdf";
 import "./home.css";
 
-const IdLanyard = lazy(() => import("./IdLanyard"));
+let idLanyardModule;
+const loadIdLanyard = () => {
+  if (!idLanyardModule) idLanyardModule = import("./IdLanyard");
+  return idLanyardModule;
+};
+const IdLanyard = lazy(loadIdLanyard);
 
 const hasWebGL = () => Boolean(document.createElement("canvas").getContext("webgl2"));
 
-function Home() {
+function Home({ isReady = true }) {
   const [isFlipped, setIsFlipped] = useState(false);
   const [cardRef, animate] = useAnimate();
+  const lanyardImagePreloads = useRef([]);
   const [canUse3d] = useState(hasWebGL);
   const hasDraggedCard = useRef(false);
   const prefersReducedMotion = useReducedMotion();
@@ -24,6 +34,24 @@ function Home() {
     ? [-3, 2.4, -1.8, 1.2, -0.8, 0.4, 0]
     : [-8, 6, -4.8, 3.8, -2.8, 2, -1, 0];
 
+  useEffect(() => {
+    if (!canUse3d || reduceMotion) return;
+
+    void loadIdLanyard().catch((error) => {
+      console.error("The 3D lanyard could not be preloaded.", error);
+    });
+    lanyardImagePreloads.current = [
+      lanyardFront,
+      lanyardBack,
+      strapDark,
+      strapLight,
+    ].map((source) => {
+      const image = new Image();
+      image.src = source;
+      return image;
+    });
+  }, [canUse3d, reduceMotion]);
+
   const classicCard = (
     <motion.div
       className="photo-section"
@@ -35,7 +63,7 @@ function Home() {
           : {
               opacity: { duration: 0.5 },
               y: { type: "spring", stiffness: 90, damping: 13 },
-              rotate: { duration: 3, ease: "easeInOut" },
+              rotate: { duration: 0.9, ease: "easeInOut" },
             }
       }
     >
@@ -122,8 +150,28 @@ function Home() {
     </motion.div>
   );
 
+  let heroVisual;
+  if (canUse3d && !reduceMotion) {
+    heroVisual = isReady ? (
+      <Suspense fallback={<div className="hero-lanyard" />}>
+        <IdLanyard />
+      </Suspense>
+    ) : (
+      <div className="hero-lanyard" aria-hidden="true" />
+    );
+  } else {
+    heroVisual = isReady ? (
+      classicCard
+    ) : (
+      <div className="photo-section hero-visual-placeholder" aria-hidden="true" />
+    );
+  }
+
   return (
-    <section id="home" className="home">
+    <section
+      id="home"
+      className={`home ${isReady ? "home--ready" : "home--waiting"}`}
+    >
       <div className="home-content">
         <div className="hero-text">
           <p className="hero-greeting">
@@ -131,8 +179,21 @@ function Home() {
           </p>
           <div className="hero-copy">
             <h1 className="hero-title">
-              <span className="hero-first-name">Ibrahim</span>
-              <span className="hero-last-name">Thebti</span>
+              <span className="hero-first-name" aria-hidden="true">
+                {Array.from("Ibrahim").map((letter, index) => (
+                  <span className="hero-letter-mask" key={`first-${index}`}>
+                    <span className="hero-letter">{letter}</span>
+                  </span>
+                ))}
+              </span>
+              <span className="hero-last-name" aria-hidden="true">
+                {Array.from("Thebti").map((letter, index) => (
+                  <span className="hero-letter-mask" key={`last-${index}`}>
+                    <span className="hero-letter">{letter}</span>
+                  </span>
+                ))}
+              </span>
+              <span className="hero-sr-name">Ibrahim Thebti</span>
             </h1>
             <p className="hero-role">
               Software Engineering <span>Student</span> &amp; Web Developer
@@ -187,13 +248,7 @@ function Home() {
           </div>
         </div>
 
-        {canUse3d && !reduceMotion ? (
-          <Suspense fallback={<div className="hero-lanyard" />}>
-            <IdLanyard />
-          </Suspense>
-        ) : (
-          classicCard
-        )}
+        {heroVisual}
       </div>
       <span className="hero-spark" aria-hidden="true">✳</span>
     </section>

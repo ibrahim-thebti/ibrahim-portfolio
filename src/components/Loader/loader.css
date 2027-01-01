@@ -1,0 +1,64 @@
+.loader-overlay {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--color-page-background);
+  color: var(--color-off-white);
+}
+
+.loader-content {
+  display: grid;
+  justify-items: center;
+}
+
+.loader-mark {
+  width: 78px;
+  height: 78px;
+}
+
+.loader-name {
+  display: flex;
+  margin: 20px 0 0;
+  color: var(--color-off-white);
+  font-family: var(--font-display);
+  font-size: clamp(18px, 4vw, 24px);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.loader-name-letter {
+  display: inline-block;
+}
+
+.loader-sr-name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.loader-skip {
+  position: absolute;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  padding: 9px 13px;
+  border: 1px solid var(--color-subtle-border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-off-white);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader-overlay {
+    display: none;
+  }
+}

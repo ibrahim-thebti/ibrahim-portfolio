@@ -1,0 +1,13 @@
+.brand-mark {
+  display: block;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+}
+
+.brand-mark-badge,
+.brand-mark-monogram,
+.brand-mark-star {
+  transform-box: fill-box;
+  transform-origin: center;
+}
