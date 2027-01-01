@@ -6,7 +6,12 @@
     <meta name="robots" content="noindex" />
     <title>Page not found | Ibrahim Thebti</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="stylesheet" href="/site-pages.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap"
+      rel="stylesheet"
+    />
     <script>
       try {
         document.documentElement.dataset.theme =
@@ -15,12 +20,342 @@
         document.documentElement.dataset.theme = "dark";
       }
     </script>
+    <style>
+      :root {
+        color-scheme: dark;
+        --page-background: #050505;
+        --page-foreground: #f5f5f5;
+        --page-muted: rgba(245, 245, 245, 0.72);
+        --page-pink: #ff2d78;
+        --page-gold: #ffb800;
+        --page-panel: #0b0b0b;
+        --page-grid: rgba(255, 45, 120, 0.055);
+        --page-glow-pink: rgba(255, 45, 120, 0.16);
+        --page-glow-gold: rgba(255, 184, 0, 0.12);
+        --font-display: "Bricolage Grotesque", sans-serif;
+        --font-accent: "Instrument Serif", Georgia, serif;
+        --font-mono: "DM Mono", monospace;
+      }
+
+      :root[data-theme="light"] {
+        color-scheme: light;
+        --page-background: #fff8f4;
+        --page-foreground: #0a0a0a;
+        --page-muted: rgba(10, 10, 10, 0.7);
+        --page-panel: #fff5e3;
+        --page-grid: rgba(10, 10, 10, 0.055);
+        --page-glow-pink: rgba(255, 45, 120, 0.1);
+        --page-glow-gold: rgba(255, 184, 0, 0.12);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        min-width: 320px;
+        background: var(--page-background);
+        overflow-x: clip;
+      }
+
+      body {
+        position: relative;
+        display: grid;
+        min-height: 100vh;
+        min-height: 100svh;
+        place-items: center;
+        overflow: hidden;
+        margin: 0;
+        padding: clamp(32px, 7vw, 88px) clamp(20px, 6vw, 80px);
+        background: var(--page-background);
+        color: var(--page-foreground);
+        font-family: var(--font-display);
+      }
+
+      body::before,
+      body::after {
+        position: fixed;
+        z-index: 0;
+        inset: 0;
+        pointer-events: none;
+        content: "";
+      }
+
+      body::before {
+        background:
+          radial-gradient(ellipse at 18% 18%, var(--page-glow-pink), transparent 34%),
+          radial-gradient(ellipse at 82% 78%, var(--page-glow-gold), transparent 32%);
+      }
+
+      body::after {
+        background-image:
+          linear-gradient(to right, var(--page-grid) 1px, transparent 1px),
+          linear-gradient(to bottom, var(--page-grid) 1px, transparent 1px);
+        background-position: center center;
+        background-size: 44px 44px;
+        mask-image: radial-gradient(ellipse at center, #000 10%, transparent 78%);
+      }
+
+      main {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        width: min(1050px, 100%);
+        grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+        align-items: center;
+        gap: clamp(44px, 8vw, 112px);
+        margin: auto;
+      }
+
+      .message {
+        min-width: 0;
+      }
+
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0 0 22px;
+        color: var(--page-gold);
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        width: 24px;
+        height: 1px;
+        background: currentColor;
+        content: "";
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(58px, 8.2vw, 104px);
+        font-weight: 700;
+        letter-spacing: -0.075em;
+        line-height: 0.88;
+      }
+
+      h1 span {
+        display: block;
+        margin: 0.12em 0 0 0.04em;
+        color: var(--page-pink);
+        font-family: var(--font-accent);
+        font-size: 0.94em;
+        font-style: italic;
+        font-weight: 400;
+        letter-spacing: -0.035em;
+        line-height: 0.95;
+      }
+
+      .description {
+        max-width: 360px;
+        margin: 28px 0 30px;
+        color: var(--page-muted);
+        font-size: 16px;
+        line-height: 1.65;
+      }
+
+      .home-link {
+        display: inline-flex;
+        min-height: 48px;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 12px 19px;
+        border: 1px solid var(--page-gold);
+        border-radius: 999px;
+        background: var(--page-gold);
+        color: #050505;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        text-decoration: none;
+        transition: transform 180ms ease, background-color 180ms ease;
+      }
+
+      .home-link:hover {
+        transform: translateY(-2px);
+        background: var(--page-foreground);
+        border-color: var(--page-foreground);
+      }
+
+      .home-link:focus-visible {
+        outline: 3px solid var(--page-pink);
+        outline-offset: 4px;
+      }
+
+      .home-link span {
+        font-size: 16px;
+        line-height: 1;
+      }
+
+      .code-window {
+        width: min(100%, 430px);
+        justify-self: center;
+        padding: 17px clamp(18px, 3vw, 28px) 24px;
+        border: 1px solid var(--page-pink);
+        border-radius: 14px;
+        background: var(--page-panel);
+        box-shadow: 8px 9px 0 var(--page-pink);
+        transform: rotate(2deg);
+      }
+
+      .window-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 14px;
+        border-bottom: 1px solid color-mix(in srgb, var(--page-foreground) 14%, transparent);
+      }
+
+      .window-dots {
+        display: flex;
+        gap: 6px;
+      }
+
+      .window-dots span {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--page-pink);
+      }
+
+      .window-dots span:nth-child(2) {
+        background: var(--page-gold);
+      }
+
+      .window-dots span:nth-child(3) {
+        background: var(--page-foreground);
+      }
+
+      .window-label {
+        color: var(--page-muted);
+        font-family: var(--font-mono);
+        font-size: 10px;
+        letter-spacing: 0.08em;
+      }
+
+      .error-code {
+        margin: 13px 0 2px -5px;
+        color: var(--page-pink);
+        font-size: clamp(100px, 15vw, 168px);
+        font-weight: 800;
+        letter-spacing: -0.1em;
+        line-height: 0.94;
+      }
+
+      .snippet {
+        margin: 13px 0 0;
+        color: var(--page-foreground);
+        font-family: var(--font-mono);
+        font-size: clamp(11px, 1.15vw, 13px);
+        line-height: 1.9;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+
+      .token-keyword {
+        color: var(--page-pink);
+      }
+
+      .token-string {
+        color: var(--page-gold);
+      }
+
+      .requested-path {
+        display: block;
+        max-width: 100%;
+        margin-top: 5px;
+        color: var(--page-gold);
+        overflow-wrap: anywhere;
+      }
+
+      @media (max-width: 700px) {
+        body {
+          padding: 56px 24px;
+        }
+
+        main {
+          width: min(460px, 100%);
+          grid-template-columns: minmax(0, 1fr);
+          gap: 52px;
+        }
+
+        h1 {
+          font-size: clamp(58px, 13vw, 88px);
+        }
+
+        .eyebrow {
+          margin-bottom: 18px;
+        }
+
+        .description {
+          margin: 22px 0 24px;
+        }
+
+        .code-window {
+          width: calc(100% - 8px);
+          justify-self: center;
+        }
+
+        .error-code {
+          font-size: clamp(108px, 31vw, 148px);
+        }
+      }
+
+      @media (max-width: 360px) {
+        body {
+          padding-top: 32px;
+          padding-bottom: 32px;
+          padding-right: 20px;
+          padding-left: 20px;
+        }
+
+        main {
+          gap: 42px;
+        }
+
+        h1 {
+          font-size: 56px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .home-link {
+          transition: none;
+        }
+      }
+    </style>
   </head>
   <body>
     <main>
-      <a class="back-link" href="/">← Back to portfolio</a>
-      <h1>404</h1>
-      <p>The page you are looking for is not here.</p>
+      <section class="message" aria-labelledby="page-title">
+        <p class="eyebrow">404 / page not found</p>
+        <h1 id="page-title">This page<span>is missing.</span></h1>
+        <p class="description">
+          Looks like this link took a wrong turn. Let’s get you back to something good.
+        </p>
+        <a class="home-link" href="/">
+          Back home <span aria-hidden="true">↗</span>
+        </a>
+      </section>
+
+      <section class="code-window" aria-label="Page not found details">
+        <div class="window-bar" aria-hidden="true">
+          <div class="window-dots"><span></span><span></span><span></span></div>
+          <span class="window-label">not-found.js</span>
+        </div>
+        <p class="error-code" aria-label="Error 404">404</p>
+        <pre class="snippet"><code><span class="token-keyword">const</span> page = <span class="token-string">"missing"</span>;
+<span class="token-keyword">return</span> home(<span class="token-string">"</span><span class="requested-path" id="requested-path"></span><span class="token-string">"</span>);</code></pre>
+      </section>
     </main>
+    <script>
+      document.getElementById("requested-path").textContent = location.pathname;
+    </script>
   </body>
 </html>
