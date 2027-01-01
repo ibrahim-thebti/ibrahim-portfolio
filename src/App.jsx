@@ -8,6 +8,7 @@ import Certs from './components/Certifications/certifications';
 import Contact from './components/Contact/contact';
 import Footer from './components/Footer/footer';
 import CanvasBackground from './components/CanvasBackground/CanvasBackground';
+import CustomCursor from './components/CustomCursor/CustomCursor';
 import { Analytics } from "@vercel/analytics/react";
 import { useCallback, useRef, useState } from "react";
 import { gsap } from "gsap";
@@ -178,6 +179,7 @@ function App() {
     return (
         <>
         <CanvasBackground />
+        <CustomCursor />
         <NavBar />
         <Home isReady={isHomeReady} />
         <About />

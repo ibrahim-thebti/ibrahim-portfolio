@@ -65,14 +65,14 @@
   --color-gold: #0a0a0a;
   --color-white: #0a0a0a;
   --color-muted: rgba(10, 10, 10, 0.68);
-  --color-page-background: #f5f0e6;
+  --color-page-background: #fff8f4;
   --color-region-background: transparent;
-  --color-navbar-background: #ebe4d6;
-  --color-dropdown-background: #ebe4d6;
-  --color-card-background: #ebe4d6;
-  --color-code-background: #ebe4d6;
-  --color-about-dark-card: #ebe4d6;
-  --color-surface: #ebe4d6;
+  --color-navbar-background: #fff0f4;
+  --color-dropdown-background: #fff6e2;
+  --color-card-background: #fff6e2;
+  --color-code-background: #fff0f4;
+  --color-about-dark-card: #fff6e2;
+  --color-surface: #fff5e3;
   --color-body-copy: rgba(10, 10, 10, 0.86);
   --color-hero-border: rgba(10, 10, 10, 0.35);
   --color-hero-border-strong: rgba(10, 10, 10, 0.42);
@@ -86,8 +86,8 @@
   --color-social-border: rgba(10, 10, 10, 0.35);
   --color-copyright: rgba(10, 10, 10, 0.68);
   --color-certificate-divider: rgba(10, 10, 10, 0.35);
-  --color-pink-rgb: 10 10 10;
-  --color-gold-rgb: 10 10 10;
+  --color-pink-rgb: 255 205 218;
+  --color-gold-rgb: 255 227 174;
   --color-white-rgb: 10 10 10;
   --color-brand-edge: #0a0a0a;
   --color-brand-badge: #0a0a0a;
@@ -109,7 +109,6 @@
   --canvas-edge-color: #51432f;
   --canvas-edge-opacity: 0.07;
   --canvas-particle-color: #0a0a0a;
-  --color-page-background: #fbf7ee;
   --color-electric: #0a0a0a;
   --color-navy: #0a0a0a;
   --color-lime: #0a0a0a;
@@ -131,7 +130,12 @@
 }
 
 :root[data-theme="light"] body {
-  background-image: linear-gradient(180deg, #fbf7ee 0%, #ede3d0 100%);
+  background-image: linear-gradient(
+    140deg,
+    #fff4f6 0%,
+    #fff8eb 52%,
+    #f7eddc 100%
+  );
 }
 
 :root[data-theme="light"] #root > section {
@@ -145,9 +149,27 @@ body {
   font-family: var(--font-display);
 }
 
+::selection {
+  background: #ff2d78;
+  color: #050505;
+  -webkit-text-fill-color: #050505;
+}
+
+:root[data-theme="light"] ::selection {
+  background: #0a0a0a;
+  color: #f5f0e6;
+  -webkit-text-fill-color: #f5f0e6;
+}
+
 button,
 a {
   -webkit-tap-highlight-color: transparent;
+}
+
+button:active:not(:disabled),
+a:active,
+[role="button"]:active {
+  scale: 0.97;
 }
 
 button:focus-visible,
@@ -187,5 +209,11 @@ a:focus-visible {
 
   ::view-transition-new(root) {
     animation: none;
+  }
+
+  button:active:not(:disabled),
+  a:active,
+  [role="button"]:active {
+    scale: 1;
   }
 }

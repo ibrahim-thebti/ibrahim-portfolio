@@ -1,5 +1,13 @@
-import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import {
+  AnimatePresence,
+  animate,
+  motion,
+  useInView,
+  useMotionValue,
+  useReducedMotion,
+  useTransform,
+} from "motion/react";
 import SectionHeading from "../SectionHeading/SectionHeading";
 import "./certifications.css";
 import certificate1 from "../../images/certifications/GH900.jpg";
@@ -145,9 +153,30 @@ function Certifications() {
   const [imagesReady, setImagesReady] = useState(false);
   const [imageLoadError, setImageLoadError] = useState("");
   const [zoomedCertification, setZoomedCertification] = useState(null);
+  const certificateCountRef = useRef(null);
+  const certificateCountInView = useInView(certificateCountRef, {
+    once: true,
+    amount: 0.5,
+  });
+  const certificateCount = useMotionValue(0);
+  const roundedCertificateCount = useTransform(certificateCount, Math.round);
   const prefersReducedMotion = useReducedMotion();
   const reduceMotion = prefersReducedMotion ?? false;
   const activeCertification = certifications[activeIndex];
+
+  useEffect(() => {
+    if (!certificateCountInView) return undefined;
+
+    const animation = reduceMotion
+      ? animate(certificateCount, certifications.length, { duration: 0 })
+      : animate(certificateCount, certifications.length, {
+          type: "spring",
+          stiffness: 90,
+          damping: 24,
+        });
+
+    return () => animation.stop();
+  }, [certificateCountInView, certificateCount, reduceMotion]);
 
   useEffect(() => {
     let isMounted = true;
@@ -257,6 +286,16 @@ function Certifications() {
             <p className="certifications-description">
               A collection of certifications and courses that represent
               my continuous learning and growing technical knowledge.
+            </p>
+            <p
+              ref={certificateCountRef}
+              className="certificate-total"
+              aria-label={`${certifications.length} certificates`}
+            >
+              <motion.span aria-hidden="true">
+                {roundedCertificateCount}
+              </motion.span>{" "}
+              certificates
             </p>
             <p id="certificate-hint" className="certificate-hint">
               Drag the card or use the arrows

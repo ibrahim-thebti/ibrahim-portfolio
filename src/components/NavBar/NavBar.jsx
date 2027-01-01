@@ -1,4 +1,5 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import Brand from "../Brand/Brand";
 import "./NavBar.css";
 
@@ -22,8 +23,38 @@ function getInitialTheme() {
 function NavBar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [theme, setTheme] = useState(getInitialTheme);
+  const [activeHref, setActiveHref] = useState("#home");
   const viewTransitionInProgress = useRef(false);
+  const prefersReducedMotion = useReducedMotion();
+  const reduceMotion = prefersReducedMotion ?? false;
   const closeMenu = () => setMenuOpen(false);
+
+  useEffect(() => {
+    const sections = links
+      .map(([, href]) => document.querySelector(href))
+      .filter(Boolean);
+    if (!sections.length) return undefined;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visibleSection = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((first, second) => second.intersectionRatio - first.intersectionRatio)[0];
+
+        if (visibleSection) {
+          setActiveHref(`#${visibleSection.target.id}`);
+        }
+      },
+      {
+        rootMargin: "-20% 0px -65% 0px",
+        threshold: [0, 0.25, 0.5],
+      },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
   const toggleTheme = (event) => {
     const nextTheme = theme === "dark" ? "light" : "dark";
     const updateTheme = () => {
@@ -88,16 +119,32 @@ function NavBar() {
         id="primary-navigation"
         className={`nav-links ${menuOpen ? "open" : ""}`}
       >
-        {links.map(([label, href]) => (
+        {links.map(([label, href]) => {
+          const isActive = href === activeHref;
+          return (
           <a
             href={href}
-            className={`nav-link${label === "Home" ? " active" : ""}`}
+            className={`nav-link${isActive ? " active" : ""}`}
+            aria-current={isActive ? "location" : undefined}
             onClick={closeMenu}
             key={label}
           >
             {label}
+            {isActive && (
+              <motion.span
+                className="nav-active-indicator"
+                layoutId="navbar-active-indicator"
+                transition={
+                  reduceMotion
+                    ? { duration: 0 }
+                    : { type: "spring", stiffness: 520, damping: 38 }
+                }
+                aria-hidden="true"
+              />
+            )}
           </a>
-        ))}
+          );
+        })}
       </div>
         <a href="#contact" className="nav-cta" onClick={closeMenu}>
           Let&apos;s talk <span aria-hidden="true">↗</span>

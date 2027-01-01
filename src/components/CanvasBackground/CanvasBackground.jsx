@@ -27,9 +27,11 @@ function CanvasBackground() {
       throw new Error("The canvas background requires a 2D rendering context.");
     }
 
-    const reducedMotion = window.matchMedia(
+    const motionPreference = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
-    ).matches;
+    );
+    let reducedMotion = motionPreference.matches;
+    const coarsePointer = window.matchMedia("(pointer: coarse)");
     let width = 0;
     let height = 0;
     let pixelRatio = 1;
@@ -39,6 +41,7 @@ function CanvasBackground() {
     let primaryGlow;
     let secondaryGlow;
     let glowComposite;
+    let pulseColor;
     let lightMode = false;
     let edgeColor;
     let particleColor;
@@ -51,6 +54,10 @@ function CanvasBackground() {
     let touchOriginY = pointerY;
     let lastTouchTime = 0;
     let isTouch = false;
+    let isMobile = false;
+    let ripple = null;
+    let pulse = null;
+    let nextPulseAt = 0;
 
     const readThemeColors = () => {
       const styles = getComputedStyle(document.documentElement);
@@ -65,21 +72,26 @@ function CanvasBackground() {
           styles.getPropertyValue("--canvas-grid-fade-opacity"),
         ),
       );
-      primaryGlow = toRgba(
-        styles.getPropertyValue("--canvas-glow-primary").trim(),
-        Number.parseFloat(
-          styles.getPropertyValue("--canvas-glow-primary-opacity"),
-        ),
-      );
-      secondaryGlow = toRgba(
-        styles.getPropertyValue("--canvas-glow-secondary").trim(),
-        Number.parseFloat(
-          styles.getPropertyValue("--canvas-glow-secondary-opacity"),
-        ),
-      );
-      glowComposite = styles
-        .getPropertyValue("--canvas-glow-composite")
-        .trim();
+      primaryGlow = lightMode
+        ? "rgba(255, 45, 120, 0.035)"
+        : toRgba(
+            styles.getPropertyValue("--canvas-glow-primary").trim(),
+            Number.parseFloat(
+              styles.getPropertyValue("--canvas-glow-primary-opacity"),
+            ),
+          );
+      secondaryGlow = lightMode
+        ? "rgba(255, 184, 0, 0.028)"
+        : toRgba(
+            styles.getPropertyValue("--canvas-glow-secondary").trim(),
+            Number.parseFloat(
+              styles.getPropertyValue("--canvas-glow-secondary-opacity"),
+            ),
+          );
+      glowComposite = lightMode
+        ? "source-over"
+        : styles.getPropertyValue("--canvas-glow-composite").trim();
+      pulseColor = lightMode ? "#ffb800" : "#ffffff";
       edgeColor = toRgba(
         styles.getPropertyValue("--canvas-edge-color").trim(),
         Number.parseFloat(styles.getPropertyValue("--canvas-edge-opacity")),
@@ -88,7 +100,7 @@ function CanvasBackground() {
     };
 
     const resetParticles = () => {
-      const count = window.matchMedia("(max-width: 750px)").matches ? 25 : 60;
+      const count = isMobile ? 18 : 60;
       particles = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
@@ -103,6 +115,7 @@ function CanvasBackground() {
     const resize = () => {
       width = window.innerWidth;
       height = window.innerHeight;
+      isMobile = width <= 750 || coarsePointer.matches;
       pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(width * pixelRatio);
       canvas.height = Math.round(height * pixelRatio);
@@ -112,7 +125,7 @@ function CanvasBackground() {
       if (lightMode) {
         resetParticles();
       }
-      draw();
+      draw(performance.now());
     };
 
     const drawGlow = (x, y, radius, color) => {
@@ -123,23 +136,69 @@ function CanvasBackground() {
       context.fillRect(x - radius, y - radius, radius * 2, radius * 2);
     };
 
-    const drawGrid = () => {
-      const gridSize = 40;
-      for (let x = 0; x <= width; x += gridSize) {
-        context.beginPath();
-        context.moveTo(x, 0);
-        context.lineTo(x, height);
-        context.stroke();
+    const getWarpedPoint = (x, y, time) => {
+      let offsetX = 0;
+      let offsetY = 0;
+      const dx = x - pointerX;
+      const dy = y - pointerY;
+      const distance = Math.hypot(dx, dy);
+      const radius = isMobile ? 105 : 145;
+
+      if (distance > 0 && distance < radius) {
+        const falloff = (1 - distance / radius) ** 2;
+        const strength = (isMobile ? 4 : 7) * falloff;
+        offsetX += (dx / distance) * strength;
+        offsetY += (dy / distance) * strength;
       }
-      for (let y = 0; y <= height; y += gridSize) {
-        context.beginPath();
-        context.moveTo(0, y);
-        context.lineTo(width, y);
+
+      if (ripple) {
+        const elapsed = time - ripple.start;
+        const progress = elapsed / 1300;
+        if (progress < 1) {
+          const rippleDistance = Math.hypot(x - ripple.x, y - ripple.y);
+          const waveDistance = elapsed * 0.2;
+          const wave = Math.max(
+            0,
+            1 - Math.abs(rippleDistance - waveDistance) / 22,
+          );
+          const fade = 1 - progress;
+          const direction = rippleDistance || 1;
+          const rippleStrength = wave * fade * 2.8;
+          offsetX += ((x - ripple.x) / direction) * rippleStrength;
+          offsetY += ((y - ripple.y) / direction) * rippleStrength;
+        }
+      }
+
+      return [x + offsetX, y + offsetY];
+    };
+
+    const drawGrid = (time) => {
+      const gridSize = 40;
+      const sampleSize = isMobile ? 16 : 12;
+
+      context.beginPath();
+      for (let x = 0; x <= width; x += gridSize) {
+        for (let y = 0; y <= height; y += sampleSize) {
+          const [warpedX, warpedY] = getWarpedPoint(x, y, time);
+          if (y === 0) context.moveTo(warpedX, warpedY);
+          else context.lineTo(warpedX, warpedY);
+        }
         context.stroke();
+        context.beginPath();
+      }
+
+      for (let y = 0; y <= height; y += gridSize) {
+        for (let x = 0; x <= width; x += sampleSize) {
+          const [warpedX, warpedY] = getWarpedPoint(x, y, time);
+          if (x === 0) context.moveTo(warpedX, warpedY);
+          else context.lineTo(warpedX, warpedY);
+        }
+        context.stroke();
+        context.beginPath();
       }
     };
 
-    const drawLightScene = () => {
+    const drawLightScene = (time) => {
       context.lineWidth = 1;
       const centerX = width / 2;
       const centerY = height / 2;
@@ -155,7 +214,7 @@ function CanvasBackground() {
       gridFade.addColorStop(0.62, gridColor);
       gridFade.addColorStop(1, gridFadeColor);
       context.strokeStyle = gridFade;
-      drawGrid();
+      drawGrid(time);
 
       context.save();
       context.translate(centerX, centerY);
@@ -183,25 +242,49 @@ function CanvasBackground() {
       });
     };
 
-    const draw = () => {
+    const drawPulse = (time) => {
+      if (!pulse) return;
+      const progress = Math.min((time - pulse.start) / pulse.duration, 1);
+      const position = progress * (pulse.vertical ? height : width);
+      const x = pulse.vertical ? pulse.coordinate : position;
+      const y = pulse.vertical ? position : pulse.coordinate;
+      const alpha = Math.sin(progress * Math.PI) * 0.34;
+
+      context.save();
+      context.globalCompositeOperation = lightMode ? "source-over" : "screen";
+      drawGlow(x, y, isMobile ? 10 : 14, toRgba(pulseColor, alpha * 0.45));
+      context.beginPath();
+      context.arc(x, y, isMobile ? 1.2 : 1.7, 0, Math.PI * 2);
+      context.fillStyle = toRgba(pulseColor, alpha);
+      context.fill();
+      context.restore();
+    };
+
+    const draw = (time = performance.now()) => {
       context.clearRect(0, 0, width, height);
       if (lightMode) {
-        drawLightScene();
-        return;
+        drawLightScene(time);
+      } else {
+        context.lineWidth = 1;
+        context.strokeStyle = gridColor;
+        drawGrid(time);
       }
 
-      context.lineWidth = 1;
-      context.strokeStyle = gridColor;
-      drawGrid();
       context.globalCompositeOperation = glowComposite;
-      drawGlow(pointerX, pointerY, Math.max(width, height) * 0.48, primaryGlow);
+      drawGlow(
+        pointerX,
+        pointerY,
+        Math.max(width, height) * (lightMode ? 0.3 : 0.48),
+        primaryGlow,
+      );
       drawGlow(
         width - pointerX * 0.55,
         height - pointerY * 0.55,
-        Math.max(width, height) * 0.38,
+        Math.max(width, height) * (lightMode ? 0.24 : 0.38),
         secondaryGlow,
       );
       context.globalCompositeOperation = "source-over";
+      drawPulse(time);
     };
 
     const updateParticles = (time) => {
@@ -234,18 +317,37 @@ function CanvasBackground() {
           touchOriginY + Math.cos(time * 0.00017) * Math.min(height * 0.08, 46);
       }
 
-      if (lightMode) {
-        updateParticles(time);
-      } else {
-        pointerX += (targetX - pointerX) * 0.035;
-        pointerY += (targetY - pointerY) * 0.035;
+      pointerX += (targetX - pointerX) * 0.035;
+      pointerY += (targetY - pointerY) * 0.035;
+      if (lightMode) updateParticles(time);
+
+      if (!pulse && time >= nextPulseAt) {
+        const gridSize = 40;
+        const vertical = Math.random() < 0.5;
+        const dimension = vertical ? width : height;
+        pulse = {
+          vertical,
+          coordinate:
+            Math.floor((Math.random() * dimension) / gridSize) * gridSize,
+          start: time,
+          duration: isMobile ? 2200 : 1800,
+        };
       }
-      draw();
+      if (pulse && time - pulse.start >= pulse.duration) {
+        pulse = null;
+        nextPulseAt = time + (isMobile ? 6500 : 4200);
+      }
+      if (ripple && time - ripple.start >= 1300) ripple = null;
+
+      draw(time);
       frameId = window.requestAnimationFrame(animate);
     };
 
     const start = () => {
       if (!reducedMotion && !document.hidden && frameId === 0) {
+        if (!nextPulseAt) {
+          nextPulseAt = performance.now() + (isMobile ? 3600 : 2800);
+        }
         frameId = window.requestAnimationFrame(animate);
       }
     };
@@ -256,6 +358,8 @@ function CanvasBackground() {
     };
 
     const handlePointerMove = (event) => {
+      if (reducedMotion) return;
+
       targetX = event.clientX;
       targetY = event.clientY;
       isTouch = event.pointerType === "touch";
@@ -265,17 +369,32 @@ function CanvasBackground() {
         touchOriginY = targetY;
         lastTouchTime = performance.now();
       }
+    };
 
-      if (reducedMotion) {
-        pointerX = targetX;
-        pointerY = targetY;
-        draw();
-      }
+    const handlePointerDown = (event) => {
+      if (reducedMotion) return;
+      ripple = {
+        x: event.clientX,
+        y: event.clientY,
+        start: performance.now(),
+      };
     };
 
     const handleVisibilityChange = () => {
       if (document.hidden) {
         stop();
+      } else {
+        start();
+      }
+    };
+
+    const handleMotionPreferenceChange = () => {
+      reducedMotion = motionPreference.matches;
+      if (reducedMotion) {
+        stop();
+        ripple = null;
+        pulse = null;
+        draw();
       } else {
         start();
       }
@@ -298,14 +417,21 @@ function CanvasBackground() {
     resize();
     window.addEventListener("resize", resize);
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
+    window.addEventListener("pointerdown", handlePointerDown, { passive: true });
     document.addEventListener("visibilitychange", handleVisibilityChange);
+    motionPreference.addEventListener("change", handleMotionPreferenceChange);
     start();
 
     return () => {
       stop();
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", handlePointerMove);
+      window.removeEventListener("pointerdown", handlePointerDown);
       document.removeEventListener("visibilitychange", handleVisibilityChange);
+      motionPreference.removeEventListener(
+        "change",
+        handleMotionPreferenceChange,
+      );
       themeObserver.disconnect();
     };
   }, []);

@@ -43,9 +43,14 @@ function Footer() {
           </a>
         </div>
       </div>
-      <p className="footer-copyright">
-        © 2026 Ibrahim Thebti — All rights reserved.
-      </p>
+      <div className="footer-bottom">
+        <p className="footer-copyright">
+          © 2027 Ibrahim Thebti — All rights reserved.
+        </p>
+        <a className="footer-privacy-link" href="/privacy.html">
+          Privacy
+        </a>
+      </div>
     </footer>
   );
 }

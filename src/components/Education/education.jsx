@@ -1,7 +1,13 @@
+import { useEffect, useRef } from "react";
+import { useGSAP } from "@gsap/react";
+import { gsap } from "gsap";
+import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
 import { motion, useReducedMotion } from "motion/react";
 import { FaGraduationCap } from "react-icons/fa";
 import SectionHeading from "../SectionHeading/SectionHeading";
 import "./education.css";
+
+gsap.registerPlugin(useGSAP, DrawSVGPlugin);
 
 const education = [
   {
@@ -33,30 +39,7 @@ const education = [
   },
 ];
 
-const timelineVariants = {
-  hidden: {},
-  visible: {},
-};
-
 const stepDelays = [0.04, 0.9, 1.72];
-
-const lineVariants = {
-  hidden: { pathLength: 0 },
-  visible: {
-    pathLength: 1,
-    transition: { duration: 1.9, ease: "linear" },
-  },
-};
-
-const desktopDotVariants = {
-  hidden: { cx: 9, cy: 255, opacity: 0 },
-  visible: {
-    cx: [9, 120, 207, 297, 420, 525, 606, 697, 830],
-    cy: [255, 243, 218, 192, 180, 168, 140, 113, 100],
-    opacity: [0, 1, 1, 1, 1, 1, 1, 1, 1],
-    transition: { duration: 1.9, ease: "linear" },
-  },
-};
 
 const mobileLineVariants = {
   hidden: { pathLength: 0 },
@@ -148,6 +131,9 @@ const capVariants = {
 function Education() {
   const prefersReducedMotion = useReducedMotion();
   const reduceMotion = prefersReducedMotion ?? false;
+  const timelineRef = useRef(null);
+  const timelineAnimationRef = useRef(null);
+  const animationStartedRef = useRef(false);
   const trailInitial = reduceMotion ? false : { opacity: 0 };
   const trailWhileInView = reduceMotion ? undefined : { opacity: 1 };
   const trailTransition = {
@@ -161,6 +147,103 @@ function Education() {
     ease: "easeOut",
   };
 
+  const { contextSafe } = useGSAP(
+    () => {
+      const timeline = timelineRef.current;
+      const mainPath = timeline?.querySelector(".education-line--desktop-main");
+      const currentGlow = timeline?.querySelector(
+        ".education-current-glow:not(.education-current-glow--mobile)",
+      );
+
+      if (!mainPath || !currentGlow) {
+        console.error("Unable to initialize the desktop education timeline.");
+        return;
+      }
+
+      animationStartedRef.current = false;
+      gsap.set(mainPath, { drawSVG: reduceMotion ? "100%" : "0%" });
+      gsap.set(currentGlow, {
+        opacity: reduceMotion ? 1 : 0,
+        scale: 1,
+        transformOrigin: "50% 50%",
+      });
+    },
+    {
+      scope: timelineRef,
+      dependencies: [reduceMotion],
+      revertOnUpdate: true,
+    },
+  );
+
+  useEffect(() => {
+    if (reduceMotion) return undefined;
+
+    const timeline = timelineRef.current;
+    const mainPath = timeline?.querySelector(".education-line--desktop-main");
+    const currentGlow = timeline?.querySelector(
+      ".education-current-glow:not(.education-current-glow--mobile)",
+    );
+
+    if (!timeline || !mainPath || !currentGlow) {
+      console.error("Unable to observe the desktop education timeline.");
+      return undefined;
+    }
+
+    const startAnimation = contextSafe(() => {
+      if (animationStartedRef.current) return;
+      animationStartedRef.current = true;
+      timelineAnimationRef.current = gsap
+        .timeline()
+        .to(mainPath, { drawSVG: "100%", duration: 1.9, ease: "none" })
+        .to(
+          currentGlow,
+          { opacity: 1, duration: 0.3, ease: "power1.out" },
+          1.9,
+        );
+    });
+
+    const desktopQuery = window.matchMedia("(min-width: 851px)");
+    let observer = null;
+    const observeWhenDesktop = () => {
+      observer?.disconnect();
+
+      if (!desktopQuery.matches) {
+        timelineAnimationRef.current?.kill();
+        timelineAnimationRef.current = null;
+        animationStartedRef.current = false;
+        gsap.set(mainPath, { drawSVG: "0%" });
+        gsap.set(currentGlow, {
+          opacity: 0,
+          scale: 1,
+          transformOrigin: "50% 50%",
+        });
+        return;
+      }
+
+      observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            observer?.disconnect();
+            startAnimation();
+          }
+        },
+        { threshold: 0.2 },
+      );
+      observer.observe(timeline);
+    };
+
+    observeWhenDesktop();
+    desktopQuery.addEventListener("change", observeWhenDesktop);
+
+    return () => {
+      desktopQuery.removeEventListener("change", observeWhenDesktop);
+      observer?.disconnect();
+      timelineAnimationRef.current?.kill();
+      timelineAnimationRef.current = null;
+      animationStartedRef.current = false;
+    };
+  }, [contextSafe, reduceMotion]);
+
   return (
     <section id="education" className="education" aria-labelledby="education-title">
       <div className="education-container">
@@ -173,37 +256,19 @@ function Education() {
           />
         </header>
 
-        <motion.div
+        <div
+          ref={timelineRef}
           className="education-timeline"
-          variants={timelineVariants}
-          initial={reduceMotion ? false : "hidden"}
-          whileInView={reduceMotion ? undefined : "visible"}
-          viewport={{ once: true, amount: 0.2 }}
         >
-          <motion.svg
+          <svg
             className="education-curve education-curve--desktop"
             viewBox="0 0 1200 320"
             preserveAspectRatio="none"
             aria-hidden="true"
           >
-            <motion.path
-              className="education-line"
+            <path
+              className="education-line education-line--desktop-main"
               d="M9 255 C190 255 220 180 420 180 C590 180 610 100 830 100"
-              variants={lineVariants}
-            />
-            <motion.circle
-              className="education-travel-glow"
-              cx={830}
-              cy={100}
-              r={10}
-              variants={desktopDotVariants}
-            />
-            <motion.circle
-              className="education-travel-dot"
-              cx={830}
-              cy={100}
-              r={4}
-              variants={desktopDotVariants}
             />
             <motion.g
               initial={trailInitial}
@@ -221,6 +286,7 @@ function Education() {
               cx={830}
               cy={100}
               r={10}
+              opacity={reduceMotion ? 1 : 0}
             />
             <motion.circle
               className="education-desktop-point"
@@ -230,7 +296,7 @@ function Education() {
               custom={education.length - 1}
               variants={nodeVariants}
             />
-          </motion.svg>
+          </svg>
           {education.map((entry, index) => (
             <motion.article
               className={`education-entry education-entry-${index + 1}`}
@@ -287,7 +353,7 @@ function Education() {
                   aria-hidden="true"
                 >
                   <circle
-                    className="education-current-glow"
+                    className="education-current-glow education-current-glow--mobile"
                     cx={10}
                     cy={10}
                     r={9}
@@ -314,6 +380,10 @@ function Education() {
                 <motion.span
                   className="education-cap"
                   aria-hidden="true"
+                  inherit={false}
+                  initial={reduceMotion ? false : "hidden"}
+                  whileInView={reduceMotion ? undefined : "visible"}
+                  viewport={{ once: true, amount: 0.12 }}
                   variants={capVariants}
                 >
                   <FaGraduationCap />
@@ -378,7 +448,7 @@ function Education() {
               </motion.div>
             </motion.article>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

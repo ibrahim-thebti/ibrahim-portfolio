@@ -30,6 +30,7 @@
 }
 
 .nav-link {
+  position: relative;
   color: var(--color-white);
   font-family: var(--font-mono);
   font-size: 10px;
@@ -38,6 +39,16 @@
   text-transform: uppercase;
   white-space: nowrap;
   transition: color 180ms ease;
+}
+
+.nav-active-indicator {
+  position: absolute;
+  right: 0;
+  bottom: -7px;
+  left: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-gold);
 }
 
 .nav-link:hover,
@@ -186,6 +197,12 @@
   .nav-link {
     padding: 13px 12px;
     font-size: 11px;
+  }
+
+  .nav-active-indicator {
+    right: 12px;
+    bottom: 6px;
+    left: 12px;
   }
 }
 

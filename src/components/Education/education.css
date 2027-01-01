@@ -69,8 +69,6 @@
   animation: education-future-flow 9s linear infinite;
 }
 
-.education-travel-glow,
-.education-travel-dot,
 .education-mobile-dot,
 .education-current-glow,
 .education-desktop-point,
@@ -79,7 +77,6 @@
   pointer-events: none;
 }
 
-.education-travel-glow,
 .education-current-glow {
   filter: blur(4px);
 }
@@ -92,7 +89,6 @@
   display: none;
 }
 
-.education-travel-dot,
 .education-mobile-dot {
   filter: drop-shadow(0 0 5px var(--color-gold));
 }
@@ -100,6 +96,9 @@
 .education-current-glow {
   transform-box: fill-box;
   transform-origin: center;
+}
+
+.education-current-glow--mobile {
   animation: education-current-glow-pulse 2.8s ease-in-out infinite;
 }
 

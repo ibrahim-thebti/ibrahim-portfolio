@@ -74,6 +74,19 @@
   line-height: 1.65;
 }
 
+.certificate-total {
+  margin: 18px 0 0;
+  color: var(--color-white);
+  font-family: var(--font-mono);
+  font-size: 14px;
+}
+
+.certificate-total span {
+  color: var(--color-gold);
+  font-size: 1.4em;
+  font-weight: 500;
+}
+
 .certificate-hint {
   margin: 16px 0 0;
   color: var(--color-gold);
